@@ -1,0 +1,51 @@
+{
+  "lexicon": 1,
+  "id": "place.ein.forum.membership",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A wallet linked to this account. The proof is a signed EIP-4361 message that names the account, so anyone can check it. Verify it before showing it as linked.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "address",
+          "chainId",
+          "message",
+          "signature",
+          "createdAt"
+        ],
+        "properties": {
+          "address": {
+            "type": "string",
+            "minLength": 42,
+            "maxLength": 42,
+            "description": "EIP-55 address of the wallet. Must match the message."
+          },
+          "chainId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "EIP-155 chain ID used to check contract wallets. Must match the message."
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "description": "The exact EIP-4361 message that was signed."
+          },
+          "signature": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 32768,
+            "description": "0x-prefixed hex. EOA, ERC-1271 or ERC-6492 signature."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Client-declared creation time."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "$type": "place.ein.forum.thread",
+  "title": "The register",
+  "text": "Findings from the open review of our blueprint are published here, each with its fix when one lands.\n\nA finding starts as reported. The house then marks it confirmed, fixed or declined, and gives the reason.\n\nYou do not need a wallet to report a finding.",
+  "createdAt": "2026-12-23T15:00:00.000Z"
+}

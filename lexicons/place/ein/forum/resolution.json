@@ -1,0 +1,51 @@
+{
+  "lexicon": 1,
+  "id": "place.ein.forum.resolution",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A published decision on a finding. Clients show it only when its author is one of the DIDs they are configured to trust.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "subject",
+          "status",
+          "createdAt"
+        ],
+        "properties": {
+          "subject": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "The finding record."
+          },
+          "status": {
+            "type": "string",
+            "maxLength": 64,
+            "knownValues": [
+              "confirmed",
+              "fixed",
+              "declined"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 20000,
+            "maxGraphemes": 2000,
+            "description": "Reason or summary of the fix."
+          },
+          "fix": {
+            "type": "string",
+            "format": "uri",
+            "description": "Link to the published fix."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Client-declared creation time."
+          }
+        }
+      }
+    }
+  }
+}

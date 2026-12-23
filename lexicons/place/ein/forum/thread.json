@@ -1,0 +1,40 @@
+{
+  "lexicon": 1,
+  "id": "place.ein.forum.thread",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A topic that opens a discussion.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "title",
+          "text",
+          "createdAt"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1400,
+            "maxGraphemes": 140,
+            "description": "Plain-text title."
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000,
+            "maxGraphemes": 10000,
+            "description": "Plain-text body. Blank lines separate paragraphs; lines starting with \"- \" or \"1. \" are list items."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Client-declared creation time."
+          }
+        }
+      }
+    }
+  }
+}

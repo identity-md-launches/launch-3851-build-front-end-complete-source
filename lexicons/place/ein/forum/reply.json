@@ -1,0 +1,44 @@
+{
+  "lexicon": 1,
+  "id": "place.ein.forum.reply",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A reply in a thread.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "text",
+          "root",
+          "parent",
+          "createdAt"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50000,
+            "maxGraphemes": 5000,
+            "description": "Plain-text body."
+          },
+          "root": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "The thread record."
+          },
+          "parent": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "The thread or reply being answered."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Client-declared creation time."
+          }
+        }
+      }
+    }
+  }
+}

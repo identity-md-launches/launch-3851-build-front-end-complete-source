@@ -1,0 +1,63 @@
+{
+  "lexicon": 1,
+  "id": "place.ein.forum.finding",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A problem reported during an open review. It belongs to a register thread.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "title",
+          "text",
+          "register",
+          "severity",
+          "createdAt"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1400,
+            "maxGraphemes": 140,
+            "description": "One-line summary."
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000,
+            "maxGraphemes": 10000,
+            "description": "What happens and what was expected."
+          },
+          "where": {
+            "type": "string",
+            "maxLength": 3000,
+            "maxGraphemes": 300,
+            "description": "Section, page or line the finding is about."
+          },
+          "severity": {
+            "type": "string",
+            "maxLength": 64,
+            "knownValues": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "description": "The reporter's view of the severity."
+          },
+          "register": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "The register thread record."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Client-declared creation time."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "siteName": "Ein forum",
+  "posting": false,
+  "pds": "https://pds.ein.place",
+  "readFromPds": false,
+  "handleDomain": ".ein.place",
+  "seeds": true,
+  "maxRepos": 500,
+  "houseDids": [],
+  "pinned": [],
+  "registerThread": null,
+  "oauth": { "clientId": null },
+  "siwe": { "domains": [], "termDays": 180 },
+  "chains": [
+    { "id": 1, "name": "Ethereum", "rpc": ["https://ethereum-rpc.publicnode.com"] },
+    { "id": 8453, "name": "Base", "rpc": ["https://base-rpc.publicnode.com", "https://mainnet.base.org"] }
+  ],
+  "links": { "claims": null, "blueprint": null, "reports": null, "source": null }
+}
