@@ -24,6 +24,22 @@ it("lists the three topics and opens one, without any network call", async () =>
   expect(net).not.toHaveBeenCalled();
 });
 
+it("speaks of the viewing as past once it has happened, and counts down before it", () => {
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-25T14:00:00Z") });
+  const { unmount } = render(<App config={DEFAULT_CONFIG} />);
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("The blueprint is open for review");
+  expect(screen.getByText(/^The viewing was at/).textContent).toBe("The viewing was at 01:28 UTC, 24 Dec");
+  expect(screen.getByText(/^Now about \d+% lit, waning$/)).toBeTruthy();
+  expect(screen.queryByText(/ago$/)).toBeNull();
+  expect(screen.getByRole("link", { name: "Report a finding" }).getAttribute("href")).toBe("#/report");
+  unmount();
+  vi.setSystemTime(new Date("2026-12-23T15:00:00Z"));
+  render(<App config={DEFAULT_CONFIG} />);
+  expect(screen.getByText(/^Full moon at/).textContent).toBe("Full moon at 01:28 UTC, 24 Dec");
+  expect(screen.getByText(/10 h 28 min to go$/)).toBeTruthy();
+  vi.useRealTimers();
+});
+
 it("prepares a report, keeps it while editing and copies it", async () => {
   const user = userEvent.setup();
   location.hash = "#/report";

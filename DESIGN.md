@@ -6,9 +6,9 @@ Taken from the source of this build. Tokens and styles live in `src/styles.css`;
 
 A forum for people who review a document together, opened on the night of a full moon. It is a reading tool first: a night-blue rail holds the name, navigation and the moon, and everything to read or fill in sits on a pale page beside it.
 
-One idea carries the look: **the moon shows state**. In the rail it is drawn as it is lit now. On a finding it is the status, and it fills up as the finding moves from reported to confirmed to fixed. No other ornament competes with it.
+One idea carries the look: **the moon shows state**. In the rail it is drawn as it is lit now, and after the viewing the same phase is also given in words. On a finding it is the status, and it fills up as the finding moves from reported to confirmed to fixed. No other ornament competes with it.
 
-System-wide: the night rail and pale page, one reading column aligned to its leading edge, space and hairlines instead of cards, one filled action for each task. Only the home page has the lead block (`.lead`) and, on small screens, the moon row (`.viewing`).
+System-wide: the night rail and pale page, one reading column aligned to its leading edge, space and hairlines instead of cards, one filled action for each task. Only the home page has the lead block (`.lead`: the headline "The blueprint is open for review", one plain sentence and the filled "Report a finding" action) and, on small screens, the moon row (`.viewing`).
 
 ## Colors
 
@@ -76,7 +76,7 @@ Flat. There are no shadows. A tonal step (`--color-raised`) sets notices apart, 
 | --- | --- | --- |
 | `Shell` | `src/ui/Shell.tsx` | Skip link, rail, `main`, claims footer. Wraps every page |
 | `SignInPrompt` | `src/ui/Shell.tsx` | Takes the place of a form for signed-out visitors when posting is on |
-| `Moon`, `MoonTime` | `src/ui/Moon.tsx` | The moon as lit now, and the time of the viewing. The time updates every 30 seconds |
+| `Moon`, `MoonTime` | `src/ui/Moon.tsx`, `src/moon.ts` | The moon as lit now, and the time of the viewing. Before the viewing: "Full moon at 01:28 UTC, 24 Dec" over the local time and a countdown. From one minute after it (`isPast`): "The viewing was at 01:28 UTC, 24 Dec" over the moon in words from `phaseWords`, for example "Now about 96% lit, waning". It updates every 30 seconds |
 | `Status` | `src/ui/Moon.tsx` | Finding status as phase and word: reported (ring), confirmed (half), fixed (full), declined (struck ring) |
 | `ThreadList` | `src/ui/Threads.tsx` | Rows of title, first sentence and byline. The whole row is the link's target |
 | `Field`, `readForm` | `src/ui/Field.tsx` | Label, hint, control, error. `readForm` finds empty required fields and moves focus to the first |
@@ -95,7 +95,8 @@ Each page has one `h1`, which takes focus after navigation. Loading, empty and e
 ## Do's and Don'ts
 
 - Do use semantic tokens. Add one for a new role instead of borrowing a value.
-- Do pair every moon with its word.
+- Do pair every moon with its word. In the rail that word is the phase (`phaseWords`); on a finding it is the status.
+- Do write the viewing in the past tense once `isPast` is true. Do not promise a closing date the house has not given.
 - Do keep one filled button for each task on a page.
 - Do keep people's text as text, and let it wrap.
 - Don't add cards, shadows, gradients or a second accent.

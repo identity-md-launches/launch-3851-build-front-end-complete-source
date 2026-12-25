@@ -2,7 +2,7 @@
 
 A community forum client on ATProto. Threads, replies, findings, profiles and wallet proofs are records in each member's own repository on the house PDS. The client is a static site: no server, API, indexer or bot belongs to it, and it holds no secrets.
 
-`dist/` is a read-only demo with three opening topics: the invitation, the rules and the register. It connects no wallet and makes no network call, except when a visitor chooses **Check proof**.
+`dist/` is a read-only demo with three opening topics: the invitation, the rules and the register. The moon viewing it was opened for took place at 01:28 UTC on 24 December. From a minute after that, the site speaks of the viewing in the past tense, and the review carries on. It connects no wallet and makes no network call, except when a visitor chooses **Check proof**.
 
 ## Install, preview, rebuild
 
@@ -52,16 +52,19 @@ npm run configure -- --origin https://YOUR-FORUM-HOST      # writes two JSON fil
 
 ## Checks on this build
 
-Run on 23 December 2026. Details are in [docs/VALIDATION.md](docs/VALIDATION.md).
+Latest run on 25 December 2026, for the revision that treats the moon viewing as past. Details, including what this machine could not run, are in [docs/VALIDATION.md](docs/VALIDATION.md).
 
-| Check | Result |
-| --- | --- |
-| `npm run build` (typecheck and production build) | Passes |
-| `npm test` | 39 of 39 pass |
-| Design probe `taste@1` on `dist/` | 16 of 16 pass |
-| Posting mode in Chromium, against a mocked PDS, OAuth server and wallet | 24 of 24 steps pass |
-| Demo in WebKit, iPhone profile | Passes |
-| Sign-in and posting against the real `pds.ein.place` | **Not run.** It needs a house account; the runbook has the steps |
+| Check | 25 December | 23 December |
+| --- | --- | --- |
+| Typecheck (`tsc --noEmit`) | Passes, without the two SIWE test files* | Passes |
+| Production build (`vite build`) | Passes | Passes |
+| `npm test` | 22 of 22 pass, without the SIWE tests* | 39 of 39 pass |
+| Static check of `dist/` (assets, relative URLs, meta tags) | 28 of 28 pass | Not run |
+| Design probe `taste@1` on `dist/` | **Not run.** No browser could start on the machine | 16 of 16 pass |
+| Browser walk in Chromium and WebKit | **Not run**, same reason | Pass |
+| Sign-in and posting against the real `pds.ein.place` | **Not run.** It needs a house account; the runbook has the steps | Not run |
+
+\* The machine's disk was full, so `@ethereumjs/*`, which only `test/fixtures/evm.ts` and `test/unit/siwe.test.ts` use, could not be installed. On a machine with space, `npm ci && npm run build && npm test` runs everything. The SIWE source did not change in this revision.
 
 ## Licences
 

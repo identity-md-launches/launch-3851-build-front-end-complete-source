@@ -4,7 +4,7 @@ import { deleteRecord, loopbackClientId, writeRecord, type Session } from "../..
 import { DEFAULT_CONFIG, loadConfig, parseConfig } from "../../src/config";
 import { buildForum, SEEDS } from "../../src/forum";
 import { checkRecord, COLLECTIONS, NSID, OAUTH_SCOPE } from "../../src/lexicon";
-import { FULL_MOON, moonAt, timeToMoon } from "../../src/moon";
+import { FULL_MOON, isPast, moonAt, phaseWords, timeToMoon } from "../../src/moon";
 import { excerpt } from "../../src/ui/Text";
 import shipped from "../../public/forum.config.json";
 
@@ -123,6 +123,14 @@ describe("moon and text", () => {
     expect(moonAt(new Date(FULL_MOON.getTime() - 86_400_000)).waxing).toBe(true);
     expect(timeToMoon(new Date("2026-12-23T15:00:00Z"))).toBe("10 h 28 min to go");
     expect(timeToMoon(new Date("2026-12-26T03:28:00Z"))).toBe("2 d 2 h ago");
+  });
+  it("treats the viewing as past from a minute after it, and names the phase in words", () => {
+    expect(isPast(new Date("2026-12-24T01:28:30Z"))).toBe(false);
+    expect(isPast(new Date("2026-12-24T01:29:00Z"))).toBe(true);
+    expect(phaseWords(FULL_MOON)).toBe("Now full");
+    expect(phaseWords(new Date("2026-12-25T14:00:00Z"))).toMatch(/^Now about 9\d% lit, waning$/);
+    expect(phaseWords(new Date(FULL_MOON.getTime() + 14.765 * 86_400_000))).toBe("Now new");
+    expect(phaseWords(new Date(FULL_MOON.getTime() + 22 * 86_400_000))).toMatch(/^Now about \d+% lit, waxing$/);
   });
   it("takes the first sentence and never cuts inside a word", () => {
     expect(excerpt(SEEDS[1]!.record.text)).toBe("You do not need a wallet to read, review or report.");

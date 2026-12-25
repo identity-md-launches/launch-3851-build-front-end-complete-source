@@ -33,8 +33,8 @@ export function Home() {
   return (
     <>
       <section className="lead">
-        <h1 tabIndex={-1}>Full moon, open review</h1>
-        <p>The forum for reviewing the house blueprint. You can read, review and report without a wallet.</p>
+        <h1 tabIndex={-1}>The blueprint is open for review</h1>
+        <p>The forum for the house blueprint, opened at the full moon on 24 December. You can read, review and report without a wallet.</p>
         <div className="actions">
           <a className="button primary" href="#/report">Report a finding</a>
           {config.links.blueprint && <a className="button" href={config.links.blueprint}>Read the blueprint</a>}

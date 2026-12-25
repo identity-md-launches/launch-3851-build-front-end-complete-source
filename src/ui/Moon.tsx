@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from "react";
 import type { FindingStatus } from "../forum";
-import { FULL_MOON, litPath, moonAt, timeToMoon } from "../moon";
+import { FULL_MOON, isPast, litPath, moonAt, phaseWords, timeToMoon } from "../moon";
 
 export function useNow(everyMs = 30_000) {
   const [now, setNow] = useState(() => new Date());
@@ -50,11 +50,21 @@ export function Status({ status }: { status: FindingStatus }) {
 
 const local = new Intl.DateTimeFormat("en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit" });
 
+/** The time of the viewing. Before it: a countdown. After it: the viewing as past, and the moon drawn above in words. */
 export function MoonTime() {
   const now = useNow();
+  const when = <time dateTime={FULL_MOON.toISOString()}>01:28 UTC, 24 Dec</time>;
+  if (isPast(now)) {
+    return (
+      <p className="moon-time">
+        <span>The viewing was at {when}</span>
+        <span className="quiet">{phaseWords(now)}</span>
+      </p>
+    );
+  }
   return (
     <p className="moon-time">
-      <span>Full moon at <time dateTime={FULL_MOON.toISOString()}>01:28 UTC, 24 Dec</time></span>
+      <span>Full moon at {when}</span>
       <span className="quiet">{FULL_MOON.getTimezoneOffset() !== 0 && `${local.format(FULL_MOON)} your time, `}{timeToMoon(now)}</span>
     </p>
   );

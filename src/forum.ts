@@ -16,7 +16,7 @@ export interface Person extends Author { bio: string | null; joinedAt: string | 
 export interface Forum { threads: ThreadView[]; people: Person[] }
 
 /** Author of the topics that ship with the site. It has no DID, because these are not records on a PDS yet. */
-export const HOUSE: Person = { path: "house", name: "The house", handle: null, did: null, bio: "Hosts the moon viewing and the open review.", joinedAt: null, memberships: [] };
+export const HOUSE: Person = { path: "house", name: "The house", handle: null, did: null, bio: "Hosted the moon viewing on 24 December. Runs the open review.", joinedAt: null, memberships: [] };
 export const SEEDS: { id: string; record: ThreadRecord }[] = [
   { id: "invitation", record: invitation as ThreadRecord },
   { id: "rules", record: rules as ThreadRecord },
